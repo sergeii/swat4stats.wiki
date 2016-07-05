@@ -1,0 +1,104 @@
+swat-query
+%%%%%%%%%%
+
+.. image:: https://img.shields.io/github/release/sergeii/swat-query.svg?maxAge=2592000
+   :target: https://github.com/sergeii/swat-query/releases
+.. image:: https://img.shields.io/github/downloads/sergeii/swat-query/total.svg?maxAge=2592000
+   :target: https://github.com/sergeii/swat-query/releases
+.. image:: https://img.shields.io/github/license/sergeii/swat-query.svg?maxAge=2592000
+
+What is this?
+=============
+This is a SWAT 4 server mod that brings back server query features that have become defunct after Gamespy shutdown.
+In a nutshell this mod makes your server to respond to status queries on +1 port which is required by ``gametracker.com`` and ``swat4stats.com``
+
+How to install this mod?
+========================
+
+1. Download the latest release from the `releases page <https://github.com/sergeii/swat-query/releases>`_
+2. Extract the archive into your SWAT 4 server folder (that is where ``Content`` or ``ContentExpansion`` folders reside). Ensure ``Query.u`` is successfully extracted into the ``System`` folder.
+3. Unless you have already done so, under section ``[SwatGame.ServerSettings]`` in ``SwatGUIState.ini`` set ``bLAN`` to ``True``
+
+   ::
+
+        [SwatGame.ServerSettings]
+        ...
+        bLAN=True
+
+   This will disable non functioning master server heartbeats and free up the +1 port.
+
+4. Anywhere under the section ``[Engine.GameEngine]`` in ``Swat4DedicatedServer.ini``/``Swat4XDedicatedServer.ini`` add this line: ``ServerActors=Query.Listener``
+
+   Ensure the line ``ServerActors=IpDrv.MasterServerUplink`` is present too.
+   ::
+
+       [Engine.GameEngine]
+       ...
+       ServerActors=IpDrv.MasterServerUplink
+       ServerActors=Query.Listener
+
+
+   You have installed the ``Query`` mod. Voila!
+
+**Important**: If you have previously installed the ``GS1``/``GS2`` mods,
+you need to uninstall them by removing ``ServerActors=GS1.Listener`` and ``ServerActors=GS2.Listener`` from ``[Engine.GameEngine]``)
+
+
+Notes on gametracker.com
+========================
+If you have previously used the `GS2 <https://github.com/sergeii/swat-gs2>`_ mod,
+then gametracker probably expects your server to listen on +2 port (e.g. 10482).
+This is no longer the case for this mod because it listens on the +1 port by default.
+After installing this mod you will need to update your server details on gametracker accordingly.
+
+Settings
+========
+
+The ``[Query.Listener]`` section of ``Swat4DedicatedServer.ini``/``Swat4XDedicatedServer.ini`` accepts the following settings:
+
+.. list-table::
+   :widths: 15 40 10
+   :header-rows: 1
+
+   * - Property
+     - Descripion
+     - Options
+   * - Enabled
+     - Toggle the mod on and off
+     - True/False
+   * - Port
+     - Port or a range of ports to listen on
+
+       By default it listens on the ``join port + 1`` (e.g. 10481)
+     - 1-65535
+
+
+Do I really need to install this mod?
+=====================================
+No. All gamespy features would work out of box if you tricked your server to connect to a different master server.
+
+For instance ``swat4stats.com`` provides such a service. You can use the master server provided by ``swat4stats.com`` with either option:
+
+**Option #1**: Add these lines to your hosts file::
+
+        62.210.142.5  swat4.available.gamespy.com
+        62.210.142.5  swat4.master.gamespy.com
+        62.210.142.5  swat4.ms15.gamespy.com
+
+
+To do so, edit ``C:\Windows\System32\drivers\etc\hosts`` with a text editor such as notepad. The editor has to be launched with admin privileges.
+
+**Option #2**: If you are familiar with hex editor, you can patch your ``Content(Expansion)/System/Engine.dll`` replacing the following occurrences::
+
+        %s.master.gamespy.com -> master.swat4stats.com
+        %s.available.gamespy.com -> available.swat4stats.com
+        %s.ms%d.gamespy.com -> ms%d.swat4stats.com
+
+
+**Important**: Ensure ``bLAN`` is set to ``False`` in ``SwatGUIState.ini`` and this line ``ServerActors=IpDrv.MasterServerUplink`` is present under the section ``[Engine.GameEngine]`` in ``Swat4DedicatedServer.ini``/``Swat4XDedicatedServer.ini``
+
+It is also vital to remove any mods (or change their listen ports) that may clash with port range 10481-10483:
+
+* AMMod.AMServerQuery
+* GS1
+* GS2
