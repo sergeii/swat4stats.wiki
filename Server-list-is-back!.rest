@@ -10,16 +10,12 @@ All you have to do is to paste these lines into your `hosts <https://en.wikipedi
     62.210.142.5 swat4.ms15.gamespy.com
 
 
-Manual patching
-===============
 Thanks to Sun there is a video that explains how to do that in detail
 
 .. image:: https://i.vimeocdn.com/video/578730491_640.jpg
    :target: https://vimeo.com/172786167
 
 
-Patch installer
-==============
-Thanks to BaDTimE there is an installer that lets you to skip this geeky stuff:
-
-Download `SWAT4GamespyPatch.bat <http://mytteam.com/files/patch.bat>`_ then run the .bat file to automatically patch your hosts files
+My server is not listed. What do I do?
+======================================
+TBA
