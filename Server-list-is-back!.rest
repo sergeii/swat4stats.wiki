@@ -1,0 +1,25 @@
+.. image:: http://i.imgur.com/uRJ5qLe.png
+
+
+How do I bring the server list back?
+------------------------------------
+All you have to do is to paste these lines into your `hosts <https://en.wikipedia.org/wiki/Hosts_(file)>`_ file:: 
+
+    62.210.142.5 swat4.available.gamespy.com
+    62.210.142.5 swat4.master.gamespy.com
+    62.210.142.5 swat4.ms15.gamespy.com
+
+
+Manual patching
+===============
+Thanks to Sun there is a video that explains how to do that in detail
+
+.. image:: https://i.vimeocdn.com/video/578730491_640.jpg
+   :target: https://vimeo.com/172786167
+
+
+Patch installer
+==============
+Thanks to BaDTimE there is an installer that lets you to skip this geeky stuff:
+
+Download `SWAT4GamespyPatch.bat <http://mytteam.com/files/patch.bat>`_ then run the .bat file to automatically patch your hosts files
