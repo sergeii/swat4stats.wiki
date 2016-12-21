@@ -1,0 +1,1 @@
+Correct link: https://github.com/sergeii/swat4stats.com/wiki/Server-list-is-back!
