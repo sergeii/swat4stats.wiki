@@ -1,0 +1,2 @@
+* `Ingame server browser patch <https://github.com/sergeii/swat-patches/tree/master/swat4stats-masterserver#master-server-patch>`_
+* `SWAT 4 server list <https://swat4stats.com/servers/>`_
