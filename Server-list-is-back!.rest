@@ -26,8 +26,8 @@ If you can't be bothered to manually patch hosts file, you can patch game file c
 * `Engine.dll for SWAT 4 1.1 <https://raw.githubusercontent.com/sergeii/swat-patches/master/swat4stats-masterserver/1.1/Engine.dll>`_
 * `Engine.dll for SWAT 4: The Stetchkov Syndicate <https://raw.githubusercontent.com/sergeii/swat-patches/master/swat4stats-masterserver/TSS/Engine.dll>`_
 
-More info can be found `here <https://github.com/sergeii/swat-patches/tree/master/swat4stats-masterserver#master-server-patch>`_
+More info can be found `here <https://github.com/sergeii/swat-patches/tree/master/swat4stats-masterserver#master-server-patch>`_.
 
 My server is not listed. What should I do?
 ==========================================
-Please check the `Hosting a server <https://github.com/sergeii/swat-patches/tree/master/swat4stats-masterserver#hosting-a-server>`_ guide on the master server patch page
+Please check the `Hosting a server <https://github.com/sergeii/swat-patches/tree/master/swat4stats-masterserver#hosting-a-server>`_ guide on the master server patch page.
