@@ -30,4 +30,4 @@ More info can be found `here <https://github.com/sergeii/swat-patches/tree/maste
 
 My server is not listed. What should I do?
 ==========================================
-Please check the `Hosting a server <https://github.com/sergeii/swat-patches/tree/master/swat4stats-masterserver#hosting-a-server>` guide
+Please check the `Hosting a server <https://github.com/sergeii/swat-patches/tree/master/swat4stats-masterserver#hosting-a-server>`_ guide on the master server patch page
